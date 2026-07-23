@@ -36,6 +36,7 @@
           });
         };
       }));
+      default = self.packages.aarch64-linux.linuxPackages_sbc_6_18.kernel;
     });
   };
 }
