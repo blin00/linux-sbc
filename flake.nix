@@ -3,12 +3,12 @@
 
   outputs = { self, nixpkgs }: {
     packages.aarch64-linux = (let pkgs = nixpkgs.legacyPackages.aarch64-linux; lib = nixpkgs.lib; in {
-      linuxPackages_sbc_6_18 = let version = "6.18.46"; in pkgs.linuxPackagesFor ((pkgs.linuxManualConfig {
+      linuxPackages_sbc_6_18 = let version = "6.18.49"; in pkgs.linuxPackagesFor ((pkgs.linuxManualConfig {
         inherit version;
         pname = "linux-sbc";
         src = pkgs.fetchurl {
           url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
-          hash = "sha256-9dRLk4CLAswpacVAS6CB2XUjcZyf0rot5tsxi0FBzKA=";
+          hash = "sha256-roJvMxEf6m8dJ53ecpnXRjyN/SBK63Wo+1QyvGCigZE=";
         };
         # enabled (from n):
         # * CONFIG_CRYPTO_DEV_SUN8I_CE_HASH/PRNG/TRNG
