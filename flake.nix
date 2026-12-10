@@ -1,14 +1,14 @@
 {
-  inputs.nixpkgs.url = "nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "nixpkgs/nixos-26.11";
 
   outputs = { self, nixpkgs }: {
     packages.aarch64-linux = (let pkgs = nixpkgs.legacyPackages.aarch64-linux; lib = nixpkgs.lib; in {
-      linuxPackages_sbc_6_18 = let version = "6.18.60"; in pkgs.linuxPackagesFor ((pkgs.linuxManualConfig {
+      linuxPackages_sbc_6_18 = let version = "6.18.67"; in pkgs.linuxPackagesFor ((pkgs.linuxManualConfig {
         inherit version;
         pname = "linux-sbc";
         src = pkgs.fetchurl {
           url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
-          hash = "sha256-PC9E72rMAhp61ETZoubsHvSI/wk2h5PQAEpggPadYh4=";
+          hash = "sha256-UQGuy5GYyBU/aRW19RhjM7jl8Bt/Ga5GXznBTcOgpUw=";
         };
         # enabled (from n):
         # * CONFIG_CRYPTO_DEV_SUN8I_CE_HASH/PRNG/TRNG
